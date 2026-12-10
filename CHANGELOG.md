@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0] - 2026-12-10
+
+### Fixed
+- **Bookmarks Menu Missing From The Header**: ChatGPT dropped `data-app-shell-header-obstacle` from the titlebar's action group, so the bookmarks button never mounted ([#32](https://github.com/AuxionCore/PinFlux/issues/32), [#35](https://github.com/AuxionCore/PinFlux/pull/35))
+  - The group is now found as the `.ms-auto.gap-toolbar-action` child of `[data-app-shell-main-titlebar]`, falling back to the first rendered `button.conversation-header-control` that sits inside one. The chat-title button carries that class too, so the first match alone isn't enough. The obstacle selector and the 2025 selectors stay as fallbacks
+  - `initBookmarksMenu` no longer stops just because the button exists somewhere: a button mounted by a loose legacy selector before the header rendered is moved into the real header. Before, it showed up only on some reloads
+  - The button copies Share's classes minus `aspect-square` / `!px-0`, plus `px-3`, so the label has padding
+- **Every Section's Bookmark Button On Hover**: `group-hover` matches any `.group` ancestor, and ChatGPT's turn container is one, so hovering a reply revealed every section's button. A rule in `themeStyles.ts` now reveals only the button whose own section wrapper is hovered ([#33](https://github.com/AuxionCore/PinFlux/issues/33), [#36](https://github.com/AuxionCore/PinFlux/pull/36))
+- **Sunset Date In The Wrong Language**: The notice formatted the date in the browser's UI language rather than the language of the message; it now uses the new `pinningDateLocale` key ([#38](https://github.com/AuxionCore/PinFlux/issues/38))
+
+### Changed
+- **Pinning Sunset Moved To 2027-03-01**: `PINNING_SUNSET` was 2027-01-01. The popup notice now says that only the pinned-chats feature ends, and that bookmarks and the rest of PinFlux keep working (en, ja, ko; 99 keys each) ([#38](https://github.com/AuxionCore/PinFlux/issues/38), [#39](https://github.com/AuxionCore/PinFlux/pull/39))
+
+### Added
+- **Sunset Notice After The Update**: On update, an existing pinning user gets the popup notice queued once per device (`storage.local`). The background calls `openPopup()`, which rejects without a focused window, so it retries on `runtime.onStartup` and `windows.onFocusChanged`; seeing the notice clears the queue. On Firefox (MV2) the popup only opens on a user action, so the notice waits until the user opens it ([#38](https://github.com/AuxionCore/PinFlux/issues/38))
+
+### Enhanced
+- **Flat Bookmarks Dropdown**: One surface with no header gradient, no grey cards under bookmarks and no grey icon tiles; a faint `color-mix` wash of the text colour on hover, and transparent inputs ([#34](https://github.com/AuxionCore/PinFlux/issues/34), [#37](https://github.com/AuxionCore/PinFlux/pull/37))
+
 ## [2.4.0] - 2026-10-17
 
 ### Fixed
