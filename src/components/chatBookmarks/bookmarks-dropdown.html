@@ -4,7 +4,12 @@
   style="position: fixed; z-index: 9999;"
 >
   <style>
-    /* Colors come from the shared --pf-* theme variables (themeStyles.ts) */
+    /* Colors come from the shared --pf-* theme variables (themeStyles.ts).
+       One flat surface: no tinted cards or tiles, only a faint wash of the
+       text color on hover, so it reads the same in light and dark. */
+    .pf-dropdown {
+      --pf-hover-wash: color-mix(in srgb, var(--pf-text) 6%, transparent);
+    }
 
     .pf-dropdown {
       width: 24rem;
@@ -26,7 +31,6 @@
     .pf-dropdown-header {
       padding: 14px 16px 12px;
       border-bottom: 1px solid var(--pf-border);
-      background: linear-gradient(180deg, var(--pf-surface), transparent);
     }
     .pf-dropdown-header h3 {
       display: flex;
@@ -42,11 +46,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      color: var(--pf-accent);
-      background: var(--pf-accent-soft);
+      color: var(--pf-text);
       flex-shrink: 0;
     }
     .pf-title-icon svg {
@@ -64,7 +64,7 @@
       padding: 0 12px 0 36px;
       font-size: 13px;
       color: var(--pf-text);
-      background: var(--pf-bg);
+      background: transparent;
       border: 1px solid var(--pf-border);
       border-radius: 10px;
       outline: none;
@@ -74,8 +74,7 @@
       color: var(--pf-text-secondary);
     }
     .pf-search input:focus {
-      border-color: var(--pf-accent);
-      box-shadow: 0 0 0 3px var(--pf-ring);
+      border-color: var(--pf-text-secondary);
     }
     .pf-search-icon {
       position: absolute;
@@ -108,9 +107,7 @@
       width: 40px;
       height: 40px;
       margin: 0 auto 12px;
-      border-radius: 12px;
       color: var(--pf-text-secondary);
-      background: var(--pf-surface);
     }
     .pf-empty-icon svg {
       width: 20px;
@@ -122,19 +119,16 @@
       align-items: flex-start;
       gap: 10px;
       padding: 10px;
-      margin-bottom: 6px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: var(--pf-surface);
-      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      margin-bottom: 2px;
+      border-radius: 10px;
+      background: transparent;
+      transition: background 0.15s ease;
     }
     .pf-bookmark-item:last-child {
       margin-bottom: 0;
     }
     .pf-bookmark-item:hover {
-      background: var(--pf-surface-hover);
-      border-color: var(--pf-border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      background: var(--pf-hover-wash);
     }
 
     .pf-bookmark-icon {
@@ -142,12 +136,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      margin-top: 1px;
-      border-radius: 8px;
-      color: var(--pf-accent);
-      background: var(--pf-accent-soft);
+      width: 18px;
+      height: 19px;
+      color: var(--pf-text-secondary);
     }
     .pf-bookmark-icon svg {
       width: 15px;
@@ -186,14 +177,13 @@
       padding: 0 10px;
       font-size: 13px;
       color: var(--pf-text);
-      background: var(--pf-bg);
+      background: transparent;
       border: 1px solid var(--pf-border);
       border-radius: 8px;
       outline: none;
     }
     .pf-bookmark-edit-row input:focus {
-      border-color: var(--pf-accent);
-      box-shadow: 0 0 0 3px var(--pf-ring);
+      border-color: var(--pf-text-secondary);
     }
 
     .pf-bookmark-actions {
@@ -222,7 +212,7 @@
       transition: background 0.12s ease, color 0.12s ease;
     }
     .pf-bookmark-action-btn:hover {
-      background: var(--pf-surface-hover);
+      background: var(--pf-hover-wash);
       color: var(--pf-text);
     }
     .pf-bookmark-action-btn svg {
