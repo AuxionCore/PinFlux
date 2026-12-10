@@ -53,21 +53,29 @@ async function updateBookmarkIndicator() {
 // one holding Share and More
 const HEADER_ACTIONS_SELECTOR_2026 =
   '[data-app-shell-main-titlebar] [data-app-shell-header-obstacle]'
-// Dec 2026: the action group lost data-app-shell-header-obstacle and carries
-// no data-* attribute at all. Its controls (Share, …) are tagged with the
-// unhashed class conversation-header-control, so start there and climb to
-// the group (`ms-auto … gap-toolbar-action`).
+// Dec 2026: the action group (Upgrade/Free offer, Share) lost
+// data-app-shell-header-obstacle and carries no data-* attribute at all. Find
+// it as the titlebar's `ms-auto … gap-toolbar-action` child, or by climbing
+// from a control tagged with the unhashed class conversation-header-control.
 const HEADER_CONTROL_SELECTOR = 'button.conversation-header-control'
 const HEADER_ACTIONS_GROUP_SELECTOR = '.ms-auto.gap-toolbar-action'
 
 function findHeaderActions2026(): Element | null {
   const withObstacle = document.querySelector(HEADER_ACTIONS_SELECTOR_2026)
   if (withObstacle) return withObstacle
-  // Prefer a rendered control, in case a hidden copy of the header exists
-  const controls = [...document.querySelectorAll(HEADER_CONTROL_SELECTOR)]
-  const control =
-    controls.find(el => el.getClientRects().length > 0) ?? controls[0]
-  return control?.closest(HEADER_ACTIONS_GROUP_SELECTOR) ?? null
+  // The group is a direct child of the titlebar, which still has its data-*
+  const titlebarGroup = document.querySelector(
+    `[data-app-shell-main-titlebar] > ${HEADER_ACTIONS_GROUP_SELECTOR}`
+  )
+  if (titlebarGroup) return titlebarGroup
+
+  // The chat title button carries conversation-header-control too and comes
+  // first, but isn't inside the group: take the first control that is.
+  // Prefer a rendered one, in case a hidden copy of the header exists.
+  const groups = [...document.querySelectorAll(HEADER_CONTROL_SELECTOR)]
+    .filter(control => control.getClientRects().length > 0)
+    .map(control => control.closest(HEADER_ACTIONS_GROUP_SELECTOR))
+  return groups.find(group => group !== null) ?? null
 }
 // 2025 and earlier, most specific first
 const LEGACY_HEADER_ACTIONS_SELECTORS = [
