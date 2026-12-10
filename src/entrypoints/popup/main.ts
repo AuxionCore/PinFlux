@@ -3,6 +3,7 @@ import {
   getAllStoredPins,
   isLegacyPinningUser,
   isPastPinningSunset,
+  markPinningNoticeShown,
 } from '@/components/utils/pinningAvailability'
 import {
   showFeatureSurveyNotification,
@@ -347,8 +348,11 @@ async function popupScript() {
         const ended = isPastPinningSunset()
         if (ended && pins.length === 0) return
 
+        // Format the date in the language the message is shown in, not the
+        // browser's: a Hebrew browser gets the English strings
         const date = PINNING_SUNSET.toLocaleDateString(
-          browser.i18n.getUILanguage(),
+          browser.i18n.getMessage('pinningDateLocale') ||
+            browser.i18n.getUILanguage(),
           { dateStyle: 'long' }
         )
         document.getElementById('pinningNoticeTitle')!.textContent =
@@ -383,6 +387,8 @@ async function popupScript() {
         }
 
         notice.hidden = false
+        // Seen it: the background no longer needs to open the popup for it
+        await markPinningNoticeShown()
       } catch (error) {
         console.error('Failed to set up pinning notice:', error)
       }

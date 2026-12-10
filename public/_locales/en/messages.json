@@ -402,7 +402,7 @@
     "description": "Popup notice title: PinFlux pinned chats are being retired"
   },
   "pinningDeprecationMessage": {
-    "message": "ChatGPT now has built-in pinning, so PinFlux's pinned chats will be retired on $DATE$. Open each chat below and choose \"Pin chat\" in ChatGPT's own menu to keep it pinned.",
+    "message": "ChatGPT now has built-in pinning, so PinFlux's pinned chats feature ends on $DATE$. Only this feature is ending: bookmarks and the rest of PinFlux keep working as usual. To keep a chat pinned, open it below and choose \"Pin chat\" in ChatGPT's own menu.",
     "description": "Popup notice before the pinning sunset date",
     "placeholders": {
       "DATE": {
@@ -412,7 +412,7 @@
     }
   },
   "pinningEndedMessage": {
-    "message": "PinFlux's pinned chats were retired on $DATE$ in favor of ChatGPT's built-in pinning. Your list is still saved: open each chat below and choose \"Pin chat\" in ChatGPT's menu.",
+    "message": "PinFlux's pinned chats feature ended on $DATE$, replaced by ChatGPT's built-in pinning. Bookmarks and the rest of PinFlux keep working as usual. Your list is still saved: open each chat below and choose \"Pin chat\" in ChatGPT's menu.",
     "description": "Popup notice after the pinning sunset date",
     "placeholders": {
       "DATE": {
@@ -424,5 +424,9 @@
   "pinningDeprecationListTitle": {
     "message": "Your PinFlux pins",
     "description": "Heading above the list of the user's PinFlux pinned chats"
+  },
+  "pinningDateLocale": {
+    "message": "en",
+    "description": "BCP 47 language of these messages, used to format dates in the same language as the text around them"
   }
 }

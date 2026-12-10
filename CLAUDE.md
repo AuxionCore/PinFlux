@@ -172,7 +172,7 @@ old string and will be orphaned otherwise.
 All user-facing strings go through `browser.i18n.getMessage()` and live in
 `public/_locales/{en,ja,ko}/messages.json`. Add the key to **all three** files, not just `en`.
 
-Current state: all three locales have the same 98 keys. Keep it that way.
+Current state: all three locales have the same 99 keys. Keep it that way.
 
 ## Release checklist
 
@@ -205,7 +205,7 @@ at a commit that isn't in the released history.
 
 ## Things that will bite you
 
-- **Pinned chats switch themselves off on 2027-01-01.** They're retired in favor of ChatGPT's
+- **Pinned chats switch themselves off on 2027-03-01.** They're retired in favor of ChatGPT's
   native pinning (#23): `PINNING_SUNSET` in
   [`pinningAvailability.ts`](src/components/utils/pinningAvailability.ts) hides all pinning UI
   from that date with no release, and new installs of 2.4+ never get it. Existing users (updated
