@@ -53,6 +53,22 @@ async function updateBookmarkIndicator() {
 // one holding Share and More
 const HEADER_ACTIONS_SELECTOR_2026 =
   '[data-app-shell-main-titlebar] [data-app-shell-header-obstacle]'
+// Dec 2026: the action group lost data-app-shell-header-obstacle and carries
+// no data-* attribute at all. Its controls (Share, …) are tagged with the
+// unhashed class conversation-header-control, so start there and climb to
+// the group (`ms-auto … gap-toolbar-action`).
+const HEADER_CONTROL_SELECTOR = 'button.conversation-header-control'
+const HEADER_ACTIONS_GROUP_SELECTOR = '.ms-auto.gap-toolbar-action'
+
+function findHeaderActions2026(): Element | null {
+  const withObstacle = document.querySelector(HEADER_ACTIONS_SELECTOR_2026)
+  if (withObstacle) return withObstacle
+  return (
+    document
+      .querySelector(HEADER_CONTROL_SELECTOR)
+      ?.closest(HEADER_ACTIONS_GROUP_SELECTOR) ?? null
+  )
+}
 // 2025 and earlier, most specific first
 const LEGACY_HEADER_ACTIONS_SELECTORS = [
   '#conversation-header-actions',
@@ -68,14 +84,17 @@ function mountBookmarksMenuButton(): boolean {
   container.setAttribute('data-pinflux-bookmarks-menu', '')
   container.innerHTML = bookmarksMenuButtonHtml
 
-  const actions2026 = document.querySelector(HEADER_ACTIONS_SELECTOR_2026)
+  const actions2026 = findHeaderActions2026()
   if (actions2026) {
     // Every level of the new header is pointer-events-none
     container.className = 'pointer-events-auto flex shrink-0 items-center'
 
     // Borrow the native toolbar button's look. Its classes are hashed per
     // ChatGPT build, so read them off the live button rather than hardcoding.
-    const nativeButton = actions2026.querySelector('button')
+    // Prefer Share: the group now opens with the text-styled Upgrade button.
+    const nativeButton =
+      actions2026.querySelector(HEADER_CONTROL_SELECTOR) ??
+      actions2026.querySelector('button')
     const ourButton = container.querySelector('button')
     if (nativeButton && ourButton) {
       ourButton.className = nativeButton.className
