@@ -3,8 +3,8 @@
 // it. Only the UI goes away — pins stay in storage.sync so they can be
 // restored, and the popup keeps listing them for converting to native pins.
 
-/** Local midnight, Jan 1 2027. Everything pinning-related hides from here on. */
-export const PINNING_SUNSET = new Date(2027, 0, 1)
+/** Local midnight, Mar 1 2027. Everything pinning-related hides from here on. */
+export const PINNING_SUNSET = new Date(2027, 2, 1)
 
 /** First version that no longer offers pinning to new users. */
 const DEPRECATION_VERSION = '2.4.0'
@@ -90,4 +90,35 @@ export async function isPinningAvailable(now = new Date()): Promise<boolean> {
     console.error('[PinFlux] Could not check pinning availability:', error)
     return true
   }
+}
+
+// storage.local: the popup opens on one device, so each device gets its own
+const NOTICE_PENDING_KEY = 'pinningNoticePending'
+const NOTICE_SHOWN_KEY = 'pinningNoticeAutoOpened'
+
+/**
+ * Call from runtime.onInstalled, after markLegacyUserOnUpdate. Queues the
+ * popup's sunset notice for an existing pinning user, once per device.
+ */
+export async function queuePinningNoticeOnUpdate(details: {
+  reason: string
+}): Promise<void> {
+  if (details.reason !== 'update' || isPastPinningSunset()) return
+  const stored = await browser.storage.local.get(NOTICE_SHOWN_KEY)
+  if (stored[NOTICE_SHOWN_KEY] === true) return
+  if (!(await isLegacyPinningUser())) return
+  await browser.storage.local.set({ [NOTICE_PENDING_KEY]: true })
+}
+
+export async function isPinningNoticePending(): Promise<boolean> {
+  const stored = await browser.storage.local.get(NOTICE_PENDING_KEY)
+  return stored[NOTICE_PENDING_KEY] === true
+}
+
+/** The user has seen the notice: don't open the popup for it again. */
+export async function markPinningNoticeShown(): Promise<void> {
+  await browser.storage.local.set({
+    [NOTICE_PENDING_KEY]: false,
+    [NOTICE_SHOWN_KEY]: true,
+  })
 }

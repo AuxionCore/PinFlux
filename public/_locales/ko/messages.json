@@ -402,7 +402,7 @@
     "description": "Popup notice title: PinFlux pinned chats are being retired"
   },
   "pinningDeprecationMessage": {
-    "message": "ChatGPT에 고정 기능이 기본으로 제공되어 PinFlux의 채팅 고정은 $DATE$에 종료됩니다. 아래 각 채팅을 열고 ChatGPT 메뉴에서 \"채팅 고정\"을 선택해 계속 고정하세요.",
+    "message": "ChatGPT에 고정 기능이 기본으로 제공되어 PinFlux의 채팅 고정 기능은 $DATE$에 종료됩니다. 종료되는 것은 이 기능뿐이며, 북마크 등 PinFlux의 다른 기능은 계속 그대로 사용할 수 있습니다. 계속 고정하려면 아래 각 채팅을 열고 ChatGPT 메뉴에서 \"채팅 고정\"을 선택하세요.",
     "description": "Popup notice before the pinning sunset date",
     "placeholders": {
       "DATE": {
@@ -412,7 +412,7 @@
     }
   },
   "pinningEndedMessage": {
-    "message": "PinFlux의 채팅 고정은 ChatGPT 기본 고정 기능으로 대체되어 $DATE$에 종료되었습니다. 목록은 그대로 저장되어 있습니다. 아래 각 채팅을 열고 ChatGPT 메뉴에서 \"채팅 고정\"을 선택하세요.",
+    "message": "PinFlux의 채팅 고정 기능은 ChatGPT 기본 고정 기능으로 대체되어 $DATE$에 종료되었습니다. 북마크 등 PinFlux의 다른 기능은 계속 그대로 사용할 수 있습니다. 목록은 그대로 저장되어 있습니다. 아래 각 채팅을 열고 ChatGPT 메뉴에서 \"채팅 고정\"을 선택하세요.",
     "description": "Popup notice after the pinning sunset date",
     "placeholders": {
       "DATE": {
@@ -424,5 +424,9 @@
   "pinningDeprecationListTitle": {
     "message": "PinFlux에 고정한 채팅",
     "description": "Heading above the list of the user's PinFlux pinned chats"
+  },
+  "pinningDateLocale": {
+    "message": "ko",
+    "description": "BCP 47 language of these messages, used to format dates in the same language as the text around them"
   }
 }
