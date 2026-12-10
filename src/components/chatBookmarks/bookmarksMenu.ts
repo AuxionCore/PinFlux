@@ -118,6 +118,10 @@ function mountBookmarksMenuButton(target: MountTarget): void {
     const ourButton = container.querySelector('button')
     if (nativeButton && ourButton) {
       ourButton.className = nativeButton.className
+      // Share is icon-only (square, no padding); ours carries a label. px-3
+      // is the padding of the text button (Upgrade/Free offer) in this group.
+      ourButton.classList.remove('aspect-square', '!px-0')
+      ourButton.classList.add('px-3')
       for (const attr of ['data-color', 'data-variant', 'data-size']) {
         const value = nativeButton.getAttribute(attr)
         if (value !== null) ourButton.setAttribute(attr, value)
