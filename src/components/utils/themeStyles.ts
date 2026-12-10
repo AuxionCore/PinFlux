@@ -98,6 +98,15 @@ ${DARK_THEME_SELECTOR} {
   outline: none;
 }
 
+/* Section bookmark buttons: reveal only the hovered section's own button.
+   Tailwind's group-hover matches ANY .group ancestor, and ChatGPT's turn
+   container is one, so it lit up every button in the message at once. The
+   button's parent is our per-section wrapper; (0,2,0) beats opacity-0. */
+:hover > [data-bookmark-button],
+[data-bookmark-button]:focus-visible {
+  opacity: 1;
+}
+
 .pf-btn {
   padding: 0.5rem 1rem;
   border: 1px solid var(--pf-border);
