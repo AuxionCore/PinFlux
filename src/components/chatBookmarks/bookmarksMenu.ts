@@ -63,11 +63,11 @@ const HEADER_ACTIONS_GROUP_SELECTOR = '.ms-auto.gap-toolbar-action'
 function findHeaderActions2026(): Element | null {
   const withObstacle = document.querySelector(HEADER_ACTIONS_SELECTOR_2026)
   if (withObstacle) return withObstacle
-  return (
-    document
-      .querySelector(HEADER_CONTROL_SELECTOR)
-      ?.closest(HEADER_ACTIONS_GROUP_SELECTOR) ?? null
-  )
+  // Prefer a rendered control, in case a hidden copy of the header exists
+  const controls = [...document.querySelectorAll(HEADER_CONTROL_SELECTOR)]
+  const control =
+    controls.find(el => el.getClientRects().length > 0) ?? controls[0]
+  return control?.closest(HEADER_ACTIONS_GROUP_SELECTOR) ?? null
 }
 // 2025 and earlier, most specific first
 const LEGACY_HEADER_ACTIONS_SELECTORS = [
@@ -79,13 +79,25 @@ const LEGACY_HEADER_ACTIONS_SELECTORS = [
   'header [role="navigation"]',
 ]
 
-function mountBookmarksMenuButton(): boolean {
+type MountTarget = { element: Element; is2026: boolean }
+
+function findMountTarget(): MountTarget | null {
+  const actions2026 = findHeaderActions2026()
+  if (actions2026) return { element: actions2026, is2026: true }
+  for (const selector of LEGACY_HEADER_ACTIONS_SELECTORS) {
+    const actions = document.querySelector(selector)
+    if (actions) return { element: actions, is2026: false }
+  }
+  return null
+}
+
+function mountBookmarksMenuButton(target: MountTarget): void {
   const container = document.createElement('div')
   container.setAttribute('data-pinflux-bookmarks-menu', '')
   container.innerHTML = bookmarksMenuButtonHtml
 
-  const actions2026 = findHeaderActions2026()
-  if (actions2026) {
+  if (target.is2026) {
+    const actions2026 = target.element
     // Every level of the new header is pointer-events-none
     container.className = 'pointer-events-auto flex shrink-0 items-center'
 
@@ -104,18 +116,9 @@ function mountBookmarksMenuButton(): boolean {
       }
     }
 
-    actions2026.prepend(container)
-    return true
   }
 
-  for (const selector of LEGACY_HEADER_ACTIONS_SELECTORS) {
-    const actions = document.querySelector(selector)
-    if (actions) {
-      actions.prepend(container)
-      return true
-    }
-  }
-  return false
+  target.element.prepend(container)
 }
 
 const MENU_BUTTON_SELECTOR = '[data-bookmarks-menu-button]'
@@ -223,8 +226,17 @@ export default function initBookmarksMenu(): boolean {
     removeBookmarksMenu()
     return false
   }
-  if (getMenuButton()) return true
-  if (!mountBookmarksMenuButton()) return false
+  // Existing alone isn't enough: on a reload this can run before the header
+  // renders, when a loose legacy selector matches some other element. Move
+  // the button once the real header is there, instead of leaving it stranded.
+  const target = findMountTarget()
+  const mounted = document.querySelector('[data-pinflux-bookmarks-menu]')
+  if (mounted && (!target || mounted.parentElement === target.element)) {
+    return true
+  }
+  if (!target) return false
+  mounted?.remove()
+  mountBookmarksMenuButton(target)
 
   // Append dropdown to body to prevent layout issues
   if (!document.getElementById('bookmarks-dropdown')) {
