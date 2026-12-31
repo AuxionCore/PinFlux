@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-31
+
+### Changed
+- **Pinned Chats Are Staying**: The retirement announced in 2.4.0 and postponed in 2.5.0 is cancelled. `PINNING_SUNSET` and the legacy-user gate (`pinningAvailability.ts`) are gone, so the board, the Pin/Unpin menu items and `Alt+P` have no end date ([#42](https://github.com/AuxionCore/PinFlux/issues/42), [#43](https://github.com/AuxionCore/PinFlux/pull/43))
+  - Stored pins were never deleted: anyone cut off by the date built into 2.4.0 (2027-01-01) or 2.5.0 (2027-03-01) gets them back on update
+
+### Fixed
+- **No Pinning On New Installs**: Fresh installs of 2.4.0 and 2.5.0 had no pinned chats, and their tutorial skipped the feature; both are back for everyone ([#42](https://github.com/AuxionCore/PinFlux/issues/42))
+
+### Removed
+- **Retirement Notice**: The popup notice, the background code that opened the popup for it, and the 6 locale keys only they and the no-pinning tutorial used (en, ja, ko; 93 keys each) ([#43](https://github.com/AuxionCore/PinFlux/pull/43))
+
 ## [2.5.0] - 2026-12-10
 
 ### Fixed
