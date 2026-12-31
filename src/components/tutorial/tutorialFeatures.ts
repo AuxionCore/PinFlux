@@ -1569,39 +1569,9 @@ export const TUTORIAL_FEATURES: TutorialFeature[] = [
   }
 ]
 
-// Pinned chats are retired in favor of ChatGPT's native pinning (#23). Users
-// without pinning get the tutorial minus the pinning feature, and a completion
-// message that doesn't promise it.
-const PINNING_FEATURE_IDS = new Set(['pin_chats'])
-let pinningEnabled = true
-let featuresWithoutPinning: TutorialFeature[] | null = null
-
-export function setTutorialPinningEnabled(enabled: boolean): void {
-  pinningEnabled = enabled
-}
-
-/**
- * The tutorial features to offer this user. Use this rather than
- * TUTORIAL_FEATURES directly. The filtered list is built once, so feature
- * objects keep a stable identity across calls.
- */
+/** All tutorial features. */
 export function getTutorialFeatures(): TutorialFeature[] {
-  if (pinningEnabled) return TUTORIAL_FEATURES
-  featuresWithoutPinning ??= TUTORIAL_FEATURES.filter(
-    feature => !PINNING_FEATURE_IDS.has(feature.id)
-  ).map(feature =>
-    feature.id === 'tutorial_completion'
-      ? {
-          ...feature,
-          descriptionKey: 'tutorialCompleteMessageBookmarksOnly',
-          steps: feature.steps.map(step => ({
-            ...step,
-            messageKey: 'tutorialCompleteMessageBookmarksOnly',
-          })),
-        }
-      : feature
-  )
-  return featuresWithoutPinning
+  return TUTORIAL_FEATURES
 }
 
 /**

@@ -13,7 +13,6 @@ import pinCurrentConversation from '@/components/pinChats/core/pinCurrentConvers
 import { showTooltipOnce } from '@/components/pinChats/helpers/showTooltipOnce'
 import { showOneTimeNotification } from '@/components/utils/notifications'
 import { matchNativeMenuItem } from '@/components/pinChats/helpers/sidebarTheme'
-import { isPinningAvailable } from '@/components/utils/pinningAvailability'
 
 import {
   getPinChatsFromStorage,
@@ -112,10 +111,6 @@ async function setUpPinnedChats(): Promise<void> {
   let unpinChatHandler: ((event: MouseEvent) => Promise<void>) | null = null
 
   try {
-    // Retired in favor of ChatGPT's native pinning (#23): new users never get
-    // it, existing users keep it until PINNING_SUNSET. Data stays in storage.
-    if (!(await isPinningAvailable())) return
-
     const profileId = await getProfileId()
     const historyElement = await getHistoryElement()
 
